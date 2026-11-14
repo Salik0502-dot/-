@@ -54,12 +54,9 @@ class PlayView(discord.ui.View):
     async def stop(self,interaction: discord.Interaction,button:discord.ui.Button):
         await interaction.response.edit_message(content='你非常沒有風度地停止了遊戲', view=None)
 
-
-
 @bot.hybrid_command()
 async def play(ctx):
     '''剪刀石頭布'''
     await ctx.send("選擇你要出什麼",view=PlayView())
-
-
+   
 bot.run(token)
