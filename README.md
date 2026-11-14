@@ -13,12 +13,12 @@ intents=discord.Intents.default()
 intents.message_content = True
 bot =commands.Bot(command_prefix="/",intents=intents)
 
-# #指令如果不是'/'的時候要先呼叫總管才有辦法變成/
-# @bot.command()
-# @commands.has_permissions(administrator= True)
-# async def synccommands(ctx):
-#     await bot.tree.sync()
-#     await ctx.send("同步完成")
+#指令如果不是'/'的時候要先呼叫總管才有辦法變成/
+@bot.command()
+@commands.has_permissions(administrator= True)
+async def synccommands(ctx):
+   await bot.tree.sync()
+   await ctx.send("同步完成")
 
 @bot.hybrid_command()
 async def ping(ctx): 
